@@ -17,12 +17,12 @@ logging.basicConfig(
 log = logging.getLogger("success_bot")
 
 WELCOME = (
-    "Welcome to SUCCESS BOT!\\n\\n"
+    "Welcome to SUCCESS BOT!\n\n"
     "This bot is an informational trading-analysis assistant. "
-    "It does not place trades and does not guarantee results.\\n\\n"
-    "Commands:\\n"
-    "/help — show commands\\n"
-    "/signal — explain signal status\\n"
+    "It does not place trades and does not guarantee results.\n\n"
+    "Commands:\n"
+    "/help — show commands\n"
+    "/signal — explain signal status\n"
     "/access — request private-group access"
 )
 
@@ -34,7 +34,7 @@ async def help_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 async def signal_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.effective_message.reply_text(
-        "Signal status: NO TRADE.\\n\\n"
+        "Signal status: NO TRADE.\n\n"
         "A live signal will only be published after a verified market-data "
         "feed is connected and the strategy has enough data. "
         "SUCCESS BOT does not invent Pocket Option OTC prices or signals."
@@ -45,7 +45,7 @@ async def access_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
     username = f"@{user.username}" if user.username else "(no username)"
     msg = (
         f"Access request received from {user.full_name} {username} "
-        f"(Telegram ID: {user.id}).\\n"
+        f"(Telegram ID: {user.id}).\n"
         "An administrator must verify eligibility before granting access."
     )
     admins = ADMIN_IDS
@@ -65,8 +65,8 @@ async def access_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 async def status_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.effective_message.reply_text(
-        "SUCCESS BOT is online.\\n"
-        "Market-data feed: NOT CONNECTED\\n"
+        "SUCCESS BOT is online.\n"
+        "Market-data feed: NOT CONNECTED\n"
         "Automatic signals: DISABLED until a reliable feed is configured."
     )
 

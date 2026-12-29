@@ -24,6 +24,18 @@ SETUP (a hosting service or computer is required)
 3. Run:
    python bot.py
 
+RENDER DEPLOYMENT
+1. In Render, create a new Blueprint and connect this GitHub repository.
+2. Render will read render.yaml and create a background worker.
+3. Add TELEGRAM_BOT_TOKEN as a secret environment variable when prompted.
+   Do not commit the token to this repository.
+4. Deploy the worker and check its logs for "SUCCESS BOT starting".
+5. In Telegram, open the bot and send /start.
+
+The worker must stay running to receive Telegram updates. The /signal command
+will continue to report NO TRADE until an authorized market-data feed is
+connected.
+
 SECURITY
 - Never paste your BotFather token into a public group, website, or chat.
 - If the token is exposed, revoke it with BotFather and create a new one.
